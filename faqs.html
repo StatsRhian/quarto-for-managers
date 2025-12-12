@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -144,13 +179,16 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#what-are-the-pros-and-cons-for-.html-files" id="toc-what-are-the-pros-and-cons-for-.html-files" class="nav-link active" data-scroll-target="#what-are-the-pros-and-cons-for-.html-files">What are the pros and cons for .HTML files?</a></li>
-  <li><a href="#how-do-i-stop-the-code-appearing-in-my-reports" id="toc-how-do-i-stop-the-code-appearing-in-my-reports" class="nav-link" data-scroll-target="#how-do-i-stop-the-code-appearing-in-my-reports">How do I stop the code appearing in my reports</a></li>
-  <li><a href="#how-can-i-add-alt-text-to-my-plots" id="toc-how-can-i-add-alt-text-to-my-plots" class="nav-link" data-scroll-target="#how-can-i-add-alt-text-to-my-plots">How can I add alt text to my plots?</a></li>
-  <li><a href="#if-moving-from-rmkarkdown-to-quarto---what-are-key-differences-to-be-aware-of" id="toc-if-moving-from-rmkarkdown-to-quarto---what-are-key-differences-to-be-aware-of" class="nav-link" data-scroll-target="#if-moving-from-rmkarkdown-to-quarto---what-are-key-differences-to-be-aware-of">If moving from RMkarkdown to Quarto - what are key differences to be aware of?</a></li>
-  <li><a href="#how-can-i-brand-my-reports" id="toc-how-can-i-brand-my-reports" class="nav-link" data-scroll-target="#how-can-i-brand-my-reports">How can I brand my reports&gt;</a></li>
-  <li><a href="#is-it-possible-to-do-something-clever-with-this-where-a-user-could-choose-from-a-dropdown-list-and-have-the-report-re-render" id="toc-is-it-possible-to-do-something-clever-with-this-where-a-user-could-choose-from-a-dropdown-list-and-have-the-report-re-render" class="nav-link" data-scroll-target="#is-it-possible-to-do-something-clever-with-this-where-a-user-could-choose-from-a-dropdown-list-and-have-the-report-re-render">Is it possible to do something clever with this where a user could choose from a dropdown list and have the report re-render?</a></li>
-  <li><a href="#can-i-run-the-parameterisation-for-every-possible-option" id="toc-can-i-run-the-parameterisation-for-every-possible-option" class="nav-link" data-scroll-target="#can-i-run-the-parameterisation-for-every-possible-option">Can I run the parameterisation for every possible option?</a></li>
+  <li><a href="#what-are-the-pros-and-cons-of-using-.html-as-a-dashboardreport-format" id="toc-what-are-the-pros-and-cons-of-using-.html-as-a-dashboardreport-format" class="nav-link active" data-scroll-target="#what-are-the-pros-and-cons-of-using-.html-as-a-dashboardreport-format">What are the pros and cons of using .HTML as a dashboard/report format?</a>
+  <ul class="collapse">
+  <li><a href="#pros" id="toc-pros" class="nav-link" data-scroll-target="#pros">✅ Pros</a></li>
+  <li><a href="#cons" id="toc-cons" class="nav-link" data-scroll-target="#cons">❌ Cons</a></li>
+  </ul></li>
+  <li><a href="#how-do-i-hide-code-in-my-quarto-reports" id="toc-how-do-i-hide-code-in-my-quarto-reports" class="nav-link" data-scroll-target="#how-do-i-hide-code-in-my-quarto-reports">How do I hide code in my Quarto reports?</a></li>
+  <li><a href="#how-do-i-add-alt-text-to-my-plots" id="toc-how-do-i-add-alt-text-to-my-plots" class="nav-link" data-scroll-target="#how-do-i-add-alt-text-to-my-plots">How do I add alt text to my plots?</a></li>
+  <li><a href="#im-moving-from-rmarkdown-to-quarto---what-are-the-key-differences" id="toc-im-moving-from-rmarkdown-to-quarto---what-are-the-key-differences" class="nav-link" data-scroll-target="#im-moving-from-rmarkdown-to-quarto---what-are-the-key-differences">I’m moving from RMarkdown to Quarto - what are the key differences?</a></li>
+  <li><a href="#how-do-i-brand-my-quarto-reports" id="toc-how-do-i-brand-my-quarto-reports" class="nav-link" data-scroll-target="#how-do-i-brand-my-quarto-reports">How do I brand my Quarto reports?</a></li>
+  <li><a href="#can-i-loop-over-parameters-to-generate-multiple-reports" id="toc-can-i-loop-over-parameters-to-generate-multiple-reports" class="nav-link" data-scroll-target="#can-i-loop-over-parameters-to-generate-multiple-reports">Can I loop over parameters to generate multiple reports?</a></li>
   </ul>
 </nav>
     </div>
@@ -176,37 +214,183 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Coming soon! A few notes following questions we got at the workshop</p>
-<section id="what-are-the-pros-and-cons-for-.html-files" class="level2">
-<h2 class="anchored" data-anchor-id="what-are-the-pros-and-cons-for-.html-files">What are the pros and cons for .HTML files?</h2>
-</section>
-<section id="how-do-i-stop-the-code-appearing-in-my-reports" class="level2">
-<h2 class="anchored" data-anchor-id="how-do-i-stop-the-code-appearing-in-my-reports">How do I stop the code appearing in my reports</h2>
-<p>Set <code>#| echo: false</code> at the top of your code chunk</p>
-</section>
-<section id="how-can-i-add-alt-text-to-my-plots" class="level2">
-<h2 class="anchored" data-anchor-id="how-can-i-add-alt-text-to-my-plots">How can I add alt text to my plots?</h2>
-<p>Use <code>#| fig-alt="Informative alt text describing the plot"</code> at the top of your code chunk</p>
-</section>
-<section id="if-moving-from-rmkarkdown-to-quarto---what-are-key-differences-to-be-aware-of" class="level2">
-<h2 class="anchored" data-anchor-id="if-moving-from-rmkarkdown-to-quarto---what-are-key-differences-to-be-aware-of">If moving from RMkarkdown to Quarto - what are key differences to be aware of?</h2>
-</section>
-<section id="how-can-i-brand-my-reports" class="level2">
-<h2 class="anchored" data-anchor-id="how-can-i-brand-my-reports">How can I brand my reports&gt;</h2>
+<section id="what-are-the-pros-and-cons-of-using-.html-as-a-dashboardreport-format" class="level2">
+<h2 class="anchored" data-anchor-id="what-are-the-pros-and-cons-of-using-.html-as-a-dashboardreport-format">What are the pros and cons of using .HTML as a dashboard/report format?</h2>
+<section id="pros" class="level3">
+<h3 class="anchored" data-anchor-id="pros">✅ Pros</h3>
+<p>A HTML file is just a file. They’re extremely portable and can be opened anywhere. All that your users need is a web browser, there’s no dependency on Word, Adobe Reader, or any specific programme. You can put them on SharePoint, host them on a website or just share them the same way you would share any file.</p>
+<p>HTML files are also <em>great</em> for interactive content. HTML files lets you include:</p>
 <ul>
-<li><a href="https://posit-dev.github.io/brand-yml/">brand.yml</a></li>
+<li>interactive <a href="https://www.htmlwidgets.org/showcase_plotly.html">plots</a>,</li>
+<li>filterable, sortable <a href="https://www.htmlwidgets.org/showcase_datatables.html">tables</a></li>
+<li>zoomable <a href="https://www.htmlwidgets.org/showcase_leaflet.html">maps</a></li>
+<li>any other <a href="https://www.htmlwidgets.org/">HTML widgets</a></li>
 </ul>
 </section>
-<section id="is-it-possible-to-do-something-clever-with-this-where-a-user-could-choose-from-a-dropdown-list-and-have-the-report-re-render" class="level2">
-<h2 class="anchored" data-anchor-id="is-it-possible-to-do-something-clever-with-this-where-a-user-could-choose-from-a-dropdown-list-and-have-the-report-re-render">Is it possible to do something clever with this where a user could choose from a dropdown list and have the report re-render?</h2>
+<section id="cons" class="level3">
+<h3 class="anchored" data-anchor-id="cons">❌ Cons</h3>
+<p>Some users find them <em>weird</em>. HTML dashboards just aren’t as common as PDF or Word documents. So people don’t understand that a HTML file doesn’t mean it’s online.</p>
+<p>There also isn’t an easy way to suggest edits in a HTML file. You can’t track changes or highlight text easily directly in the HTML file which makes it less good for quick feedback.</p>
 </section>
-<section id="can-i-run-the-parameterisation-for-every-possible-option" class="level2">
-<h2 class="anchored" data-anchor-id="can-i-run-the-parameterisation-for-every-possible-option">Can I run the parameterisation for every possible option?</h2>
+</section>
+<section id="how-do-i-hide-code-in-my-quarto-reports" class="level2">
+<h2 class="anchored" data-anchor-id="how-do-i-hide-code-in-my-quarto-reports">How do I hide code in my Quarto reports?</h2>
+<p>By default, Quarto shows code and it’s output. If you only want the output (e.g., a plot or table), you have two options:</p>
+<p>Hide code for a single chunk</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cars)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Or it you can hide code for the whole document by default by adding this to your YAML header:</p>
+<pre><code>---
+execute:
+    echo: false
+---</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>📚 Learn more about <a href="https://quarto.org/docs/computations/execution-options.html">code chunk execution options</a></p>
+</div>
+</div>
+</section>
+<section id="how-do-i-add-alt-text-to-my-plots" class="level2">
+<h2 class="anchored" data-anchor-id="how-do-i-add-alt-text-to-my-plots">How do I add alt text to my plots?</h2>
+<p>Alt text is essential for accessibility. You can define it with the <code>fig-alt</code> chunk option:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "A scatterplot showing car speed (4–25 mph) on the x-axis and stopping distance (2–120 ft) on the y-axis. Points trend upward, indicating that higher speeds are associated with longer stopping distances. The relationship is roughly linear but with increasing spread at higher speeds."</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cars)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>📚 <a href="https://www.jumpingrivers.com/blog/accessibility-alt-text-in-r/">Tips for writing alt text</a></p>
+</div>
+</div>
+</section>
+<section id="im-moving-from-rmarkdown-to-quarto---what-are-the-key-differences" class="level2">
+<h2 class="anchored" data-anchor-id="im-moving-from-rmarkdown-to-quarto---what-are-the-key-differences">I’m moving from RMarkdown to Quarto - what are the key differences?</h2>
+<ul>
+<li>R Markdown uses <code>.Rmd</code> files, Quarto uses <code>.qmd</code></li>
+<li>R Markdown relies on the {knitr} and {rmarkdown} R packages, Quarto has its own engine and command-line tool you need to <a href="https://quarto.org/docs/get-started/">install</a><br>
+</li>
+<li>RMarkdown was built for R users. Quarto is language agnostic (R, Python, Julia, Observable)</li>
+</ul>
+<p>One of the main practical differences for users is the define global chunk options. In R Markdown, you have to include a set up code chunk at the top of your document.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">echo =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>In Quarto, you specify your document-wide options in the YAML at the start of the document. Much neater!<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<pre><code>---
+title: "Title"
+format: html
+execute:
+  echo: false
+---</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>📚 Learn more about the <a href="https://www.youtube.com/watch?v=8qR0wtJEDX4s">differences between RMarkdown and Quarto</a></p>
+</div>
+</div>
+</section>
+<section id="how-do-i-brand-my-quarto-reports" class="level2">
+<h2 class="anchored" data-anchor-id="how-do-i-brand-my-quarto-reports">How do I brand my Quarto reports?</h2>
+<p>The way you style and brand your report depends on the format:</p>
+<p>HTML → CSS / SASS</p>
+<pre><code>format:
+  html:
+    theme: styles.css</code></pre>
+<p>PDF → LaTeX template</p>
+<pre><code>format:
+  pdf:
+    template: mytemplate.tex</code></pre>
+<p>Word → Word reference document</p>
+<pre><code>format:
+  docx:
+    reference-doc: template.docx</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>📚 Learn more about <a href="https://quarto.org/docs/output-formats/html-themes.html">themeing Quarto documents</a></p>
+</div>
+</div>
+<p>You can also use <a href="https://posit-dev.github.io/brand-yml/">brand.yml</a>. Posit created a unified branding tool that lets you set basic colours and fonts consistently across Quarto, Shiny, and ggplot2.</p>
+</section>
+<section id="can-i-loop-over-parameters-to-generate-multiple-reports" class="level2">
+<h2 class="anchored" data-anchor-id="can-i-loop-over-parameters-to-generate-multiple-reports">Can I loop over parameters to generate multiple reports?</h2>
+<p>Yes! Here’s a minimal example that usese the {quarto} R package to programmatically render multiple reports.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(diamonds, <span class="at">package =</span> <span class="st">"ggplot2"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>cuts <span class="ot">&lt;-</span> <span class="fu">unique</span>(diamonds<span class="sc">$</span>cut) <span class="co"># Parameter in your report</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Build report instructions</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>reports <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">input =</span> <span class="st">"diamonds.qmd"</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">output_file =</span> stringr<span class="sc">::</span><span class="fu">str_glue</span>(<span class="st">"{cuts}.html"</span>),</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">execute_params =</span> purrr<span class="sc">::</span><span class="fu">map</span>(cuts, <span class="sc">~</span> <span class="fu">list</span>(<span class="at">cut =</span> .x))</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Render all reports</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>purrr<span class="sc">::</span><span class="fu">pwalk</span>(</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  reports,</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span> quarto<span class="sc">::</span><span class="fu">quarto_render</span>(<span class="at">input =</span> ..<span class="dv">1</span>, <span class="at">output_file =</span> ..<span class="dv">2</span>, <span class="at">execute_params =</span> ..<span class="dv">3</span>)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>You could also write some bash script if you wanted to use the Quarto CLI instead of R.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>📚 Learn more about <a href="https://quarto.org/docs/prerelease/1.5/languages/r/#parameterized-reports">parameterised reports</a></p>
+</div>
+</div>
 
 
 </section>
 
-</main> <!-- /main -->
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>And easier to remember!<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

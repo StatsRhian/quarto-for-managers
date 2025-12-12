@@ -200,55 +200,55 @@
     "href": "faqs.html",
     "title": "❓ FAQs",
     "section": "",
-    "text": "Coming soon! A few notes following questions we got at the workshop"
+    "text": "A HTML file is just a file. They’re extremely portable and can be opened anywhere. All that your users need is a web browser, there’s no dependency on Word, Adobe Reader, or any specific programme. You can put them on SharePoint, host them on a website or just share them the same way you would share any file.\nHTML files are also great for interactive content. HTML files lets you include:\n\ninteractive plots,\nfilterable, sortable tables\nzoomable maps\nany other HTML widgets\n\n\n\n\nSome users find them weird. HTML dashboards just aren’t as common as PDF or Word documents. So people don’t understand that a HTML file doesn’t mean it’s online.\nThere also isn’t an easy way to suggest edits in a HTML file. You can’t track changes or highlight text easily directly in the HTML file which makes it less good for quick feedback."
   },
   {
-    "objectID": "faqs.html#what-are-the-pros-and-cons-for-.html-files",
-    "href": "faqs.html#what-are-the-pros-and-cons-for-.html-files",
+    "objectID": "faqs.html#what-are-the-pros-and-cons-of-using-.html-as-a-dashboardreport-format",
+    "href": "faqs.html#what-are-the-pros-and-cons-of-using-.html-as-a-dashboardreport-format",
     "title": "❓ FAQs",
-    "section": "What are the pros and cons for .HTML files?",
-    "text": "What are the pros and cons for .HTML files?"
+    "section": "",
+    "text": "A HTML file is just a file. They’re extremely portable and can be opened anywhere. All that your users need is a web browser, there’s no dependency on Word, Adobe Reader, or any specific programme. You can put them on SharePoint, host them on a website or just share them the same way you would share any file.\nHTML files are also great for interactive content. HTML files lets you include:\n\ninteractive plots,\nfilterable, sortable tables\nzoomable maps\nany other HTML widgets\n\n\n\n\nSome users find them weird. HTML dashboards just aren’t as common as PDF or Word documents. So people don’t understand that a HTML file doesn’t mean it’s online.\nThere also isn’t an easy way to suggest edits in a HTML file. You can’t track changes or highlight text easily directly in the HTML file which makes it less good for quick feedback."
   },
   {
-    "objectID": "faqs.html#how-do-i-stop-the-code-appearing-in-my-reports",
-    "href": "faqs.html#how-do-i-stop-the-code-appearing-in-my-reports",
+    "objectID": "faqs.html#how-do-i-hide-code-in-my-quarto-reports",
+    "href": "faqs.html#how-do-i-hide-code-in-my-quarto-reports",
     "title": "❓ FAQs",
-    "section": "How do I stop the code appearing in my reports",
-    "text": "How do I stop the code appearing in my reports\nSet #| echo: false at the top of your code chunk"
+    "section": "How do I hide code in my Quarto reports?",
+    "text": "How do I hide code in my Quarto reports?\nBy default, Quarto shows code and it’s output. If you only want the output (e.g., a plot or table), you have two options:\nHide code for a single chunk\n```{r}\n#| echo: false\nplot(cars)\n```\nOr it you can hide code for the whole document by default by adding this to your YAML header:\n---\nexecute:\n    echo: false\n---\n\n\n\n\n\n\nTip\n\n\n\n📚 Learn more about code chunk execution options"
   },
   {
-    "objectID": "faqs.html#how-can-i-add-alt-text-to-my-plots",
-    "href": "faqs.html#how-can-i-add-alt-text-to-my-plots",
+    "objectID": "faqs.html#how-do-i-add-alt-text-to-my-plots",
+    "href": "faqs.html#how-do-i-add-alt-text-to-my-plots",
     "title": "❓ FAQs",
-    "section": "How can I add alt text to my plots?",
-    "text": "How can I add alt text to my plots?\nUse #| fig-alt=\"Informative alt text describing the plot\" at the top of your code chunk"
+    "section": "How do I add alt text to my plots?",
+    "text": "How do I add alt text to my plots?\nAlt text is essential for accessibility. You can define it with the fig-alt chunk option:\n```{r}\n#| fig-alt: \"A scatterplot showing car speed (4–25 mph) on the x-axis and stopping distance (2–120 ft) on the y-axis. Points trend upward, indicating that higher speeds are associated with longer stopping distances. The relationship is roughly linear but with increasing spread at higher speeds.\"\nplot(cars)\n```\n\n\n\n\n\n\nTip\n\n\n\n📚 Tips for writing alt text"
   },
   {
-    "objectID": "faqs.html#if-moving-from-rmkarkdown-to-quarto---what-are-key-differences-to-be-aware-of",
-    "href": "faqs.html#if-moving-from-rmkarkdown-to-quarto---what-are-key-differences-to-be-aware-of",
+    "objectID": "faqs.html#im-moving-from-rmarkdown-to-quarto---what-are-the-key-differences",
+    "href": "faqs.html#im-moving-from-rmarkdown-to-quarto---what-are-the-key-differences",
     "title": "❓ FAQs",
-    "section": "If moving from RMkarkdown to Quarto - what are key differences to be aware of?",
-    "text": "If moving from RMkarkdown to Quarto - what are key differences to be aware of?"
+    "section": "I’m moving from RMarkdown to Quarto - what are the key differences?",
+    "text": "I’m moving from RMarkdown to Quarto - what are the key differences?\n\nR Markdown uses .Rmd files, Quarto uses .qmd\nR Markdown relies on the {knitr} and {rmarkdown} R packages, Quarto has its own engine and command-line tool you need to install\n\nRMarkdown was built for R users. Quarto is language agnostic (R, Python, Julia, Observable)\n\nOne of the main practical differences for users is the define global chunk options. In R Markdown, you have to include a set up code chunk at the top of your document.\n\n```{r}\nknitr::opts_chunk$set(echo = FALSE)\n```\n\nIn Quarto, you specify your document-wide options in the YAML at the start of the document. Much neater!1\n---\ntitle: \"Title\"\nformat: html\nexecute:\n  echo: false\n---\n\n\n\n\n\n\nTip\n\n\n\n📚 Learn more about the differences between RMarkdown and Quarto"
   },
   {
-    "objectID": "faqs.html#how-can-i-brand-my-reports",
-    "href": "faqs.html#how-can-i-brand-my-reports",
+    "objectID": "faqs.html#how-do-i-brand-my-quarto-reports",
+    "href": "faqs.html#how-do-i-brand-my-quarto-reports",
     "title": "❓ FAQs",
-    "section": "How can I brand my reports>",
-    "text": "How can I brand my reports&gt;\n\nbrand.yml"
+    "section": "How do I brand my Quarto reports?",
+    "text": "How do I brand my Quarto reports?\nThe way you style and brand your report depends on the format:\nHTML → CSS / SASS\nformat:\n  html:\n    theme: styles.css\nPDF → LaTeX template\nformat:\n  pdf:\n    template: mytemplate.tex\nWord → Word reference document\nformat:\n  docx:\n    reference-doc: template.docx\n\n\n\n\n\n\nTip\n\n\n\n📚 Learn more about themeing Quarto documents\n\n\nYou can also use brand.yml. Posit created a unified branding tool that lets you set basic colours and fonts consistently across Quarto, Shiny, and ggplot2."
   },
   {
-    "objectID": "faqs.html#is-it-possible-to-do-something-clever-with-this-where-a-user-could-choose-from-a-dropdown-list-and-have-the-report-re-render",
-    "href": "faqs.html#is-it-possible-to-do-something-clever-with-this-where-a-user-could-choose-from-a-dropdown-list-and-have-the-report-re-render",
+    "objectID": "faqs.html#can-i-loop-over-parameters-to-generate-multiple-reports",
+    "href": "faqs.html#can-i-loop-over-parameters-to-generate-multiple-reports",
     "title": "❓ FAQs",
-    "section": "Is it possible to do something clever with this where a user could choose from a dropdown list and have the report re-render?",
-    "text": "Is it possible to do something clever with this where a user could choose from a dropdown list and have the report re-render?"
+    "section": "Can I loop over parameters to generate multiple reports?",
+    "text": "Can I loop over parameters to generate multiple reports?\nYes! Here’s a minimal example that usese the {quarto} R package to programmatically render multiple reports.\n\ndata(diamonds, package = \"ggplot2\")\ncuts &lt;- unique(diamonds$cut) # Parameter in your report\n\n# Build report instructions\nreports &lt;- tibble::tibble(\n  input = \"diamonds.qmd\",\n  output_file = stringr::str_glue(\"{cuts}.html\"),\n  execute_params = purrr::map(cuts, ~ list(cut = .x))\n)\n\n# Render all reports\npurrr::pwalk(\n  reports,\n  ~ quarto::quarto_render(input = ..1, output_file = ..2, execute_params = ..3)\n)\n\nYou could also write some bash script if you wanted to use the Quarto CLI instead of R.\n\n\n\n\n\n\nTip\n\n\n\n📚 Learn more about parameterised reports"
   },
   {
-    "objectID": "faqs.html#can-i-run-the-parameterisation-for-every-possible-option",
-    "href": "faqs.html#can-i-run-the-parameterisation-for-every-possible-option",
+    "objectID": "faqs.html#footnotes",
+    "href": "faqs.html#footnotes",
     "title": "❓ FAQs",
-    "section": "Can I run the parameterisation for every possible option?",
-    "text": "Can I run the parameterisation for every possible option?"
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nAnd easier to remember!↩︎"
   }
 ]
